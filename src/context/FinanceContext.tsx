@@ -369,9 +369,18 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
       setInWorkspace(true);
       notify(profile.language === 'id' ? 'Berhasil masuk dengan Google!' : 'Signed in with Google!', 'success');
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Google sign-in failed.';
+      const code = (err as { code?: string })?.code || '';
+      const host = typeof window !== 'undefined' ? window.location.hostname : '';
+      const msg =
+        code === 'auth/unauthorized-domain'
+          ? profile.language === 'id'
+            ? `Domain "${host}" belum ditambahkan ke Firebase Authentication → Settings → Authorized domains.`
+            : `Domain "${host}" is not yet listed in Firebase Authentication → Settings → Authorized domains.`
+          : err instanceof Error
+            ? err.message
+            : 'Google sign-in failed.';
       notify(msg, 'error');
-      throw err;
+      throw new Error(msg);
     }
   };
 

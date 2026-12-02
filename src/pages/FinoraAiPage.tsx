@@ -187,8 +187,8 @@ export const FinoraAiPage: React.FC = () => {
             </div>
             <p>
               {isId
-                ? 'Variabel lingkungan GEMINI_API_KEY belum dikonfigurasi di server. Tambahkan GEMINI_API_KEY melalui panel Settings > Secrets untuk mengaktifkan FINORA AI.'
-                : 'GEMINI_API_KEY is not configured on the server yet. Add GEMINI_API_KEY in the AI Studio Settings > Secrets panel to enable live FINORA AI responses.'}
+                ? 'Variabel rahasia GEMINI_API_KEY belum dikonfigurasi di server. Tambahkan GEMINI_API_KEY melalui Cloudflare Workers Secrets (atau Settings > Secrets) untuk mengaktifkan FINORA AI.'
+                : 'GEMINI_API_KEY is not configured on the server yet. Add GEMINI_API_KEY in Cloudflare Workers Secrets (or Settings > Secrets) to enable live FINORA AI responses.'}
             </p>
           </div>
         </div>
