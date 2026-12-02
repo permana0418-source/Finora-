@@ -1,0 +1,6 @@
+{
+  "name": "FINORA",
+  "description": "Take Control of Your Money. Free personal finance manager for manual expense tracking, budgets, savings goals, emergency fund, debt management, net worth, and Gemini-powered financial insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
